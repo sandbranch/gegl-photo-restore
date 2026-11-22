@@ -1,10 +1,5 @@
 # gegl-photo-restore
 
-**Status: working.** All three stages of the method are in; the
-numerical, headless GIMP and reference tests pass; the dialog was
-checked on screen in GIMP 3.2.8 (2026-11-18; the Show row added since
-has been checked headless only so far). PLAN.md has what remains.
-
 Restores the colours of scanned faded slides and prints automatically,
 as a non-destructive filter for GIMP 3.2 (a GEGL operation), after Geoff
 Daniell's [PhotoRestore](https://github.com/stongey/PhotoRestore) for
@@ -12,6 +7,11 @@ GIMP 2. Daniell's model: as the dyes fade, each channel of the scan
 becomes a power of the original (`C' = C^alpha`, with a different
 `alpha` for each dye), so a restoration is a power and a scale per
 channel, estimated from the spread of colours in the image itself.
+
+**Status: first version (0.1.0).** All three stages of the method are
+in; the numerical, headless GIMP, reference and GUI tests pass (the
+dialog and the colour map checked on screen in GIMP 3.2.8). PLAN.md has
+what remains.
 
 ![Two faded 1970s slides (left), restore:faded (middle), Daniell's pyrestore4.py (right)](docs/example-documerica.jpg)
 
