@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gegl-photo-restore: Restore Faded Colors for GIMP 3.2, after Geoff Daniell</title>
+<meta name="description" content="A GEGL filter for GIMP 3.2 that restores the colours of scanned faded slides and prints automatically, after Geoff Daniell's PhotoRestore method.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gegl-photo-restore: Restore Faded Colors for GIMP 3.2">
+<meta property="og:description" content="Faded slides and prints restored in one click, as a non-destructive GIMP 3.2 filter after Geoff Daniell's method.">
+<meta property="og:url" content="https://sandbranch.github.io/gegl-photo-restore/">
+<meta property="og:image" content="https://sandbranch.github.io/gegl-photo-restore/img/example-documerica.jpg">
+<meta property="og:image:alt" content="Two faded 1970s slides: the scan, restore:faded, and Daniell's pyrestore4.py">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="casing">
+  <p class="path">Index of /sandbranch/gegl-photo-restore</p>
+  <h1>Restore Faded Colors</h1>
+  <p class="sub"><code>gegl-photo-restore</code>, a filter for GIMP 3.2 that gives scanned
+  slides and prints back the colours their dyes lost. After Geoff Daniell's method.</p>
+</header>
+
+<main class="table">
+
+<section class="lead" aria-labelledby="a">
+  <div class="mount big">
+    <span class="tag tl">A</span>
+    <span class="tag tr">NARA 546220, 1972</span>
+    <div class="compare" style="--pos:50%">
+      <img src="img/chemical-restored.jpg" width="318" height="216" alt="The chemical plant slide after restore:faded: blue water and sky, sand-coloured shore">
+      <div class="before"><img src="img/chemical-scan.jpg" width="318" height="216" alt="The chemical plant slide as scanned: everything pink"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Move the line between the scan and the restored slide">
+      <span class="side l">scan</span><span class="side r">restored</span>
+    </div>
+    <span class="tag bl">drag across</span>
+  </div>
+
+  <div class="note">
+    <h2 id="a"><span class="letter">A</span> What it does</h2>
+    <p>Old colour slides and prints fade, and not evenly: one dye goes
+    first, so the whole picture drifts pink, blue or grey.
+    <strong>Colors &gt; Auto &gt; Restore Faded Colors</strong> works out from
+    the picture itself how much each dye has faded and puts it back.
+    With the defaults it is one click.</p>
+    <p>Geoff Daniell's model: as the dyes fade, each channel of the scan
+    becomes a power of the original, <code>C' = C<sup>&alpha;</sup></code>,
+    with a different <code>&alpha;</code> for each dye. So a restoration is a
+    power and a scale per channel, estimated from the spread of colours
+    in the image.</p>
+    <p>It is a GEGL operation, <code>restore:faded</code>, so in GIMP it
+    is a non-destructive filter you can tune or remove later.</p>
+  </div>
+</section>
+
+<section aria-labelledby="b">
+  <h2 id="b"><span class="letter">B</span> Two slides, three ways</h2>
+  <p class="narrow">Two slides of the EPA DOCUMERICA series, 1970s, from
+  the US National Archives. Left the scan, middle <code>restore:faded</code>
+  with its defaults, right Daniell's own program (<code>pyrestore4.py</code>)
+  on the same files.</p>
+
+  <div class="row">
+    <figure class="mount"><span class="tag tl">B1</span><img src="img/chemical-scan.jpg" width="318" height="216" alt="Chemical plant slide, scan"><figcaption>scan</figcaption></figure>
+    <figure class="mount"><span class="tag tl">B2</span><img src="img/chemical-restored.jpg" width="318" height="216" alt="Chemical plant slide, restore:faded"><figcaption>restore:faded</figcaption></figure>
+    <figure class="mount"><span class="tag tl">B3</span><img src="img/chemical-pyrestore4.jpg" width="318" height="216" alt="Chemical plant slide, pyrestore4.py"><figcaption>pyrestore4.py</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="mount"><span class="tag tl">B4</span><img src="img/brooklyn-scan.jpg" width="318" height="217" alt="Children on a street in East Brooklyn, scan"><figcaption>scan</figcaption></figure>
+    <figure class="mount"><span class="tag tl">B5</span><img src="img/brooklyn-restored.jpg" width="318" height="217" alt="Children on a street in East Brooklyn, restore:faded"><figcaption>restore:faded</figcaption></figure>
+    <figure class="mount"><span class="tag tl">B6</span><img src="img/brooklyn-pyrestore4.jpg" width="318" height="217" alt="Children on a street in East Brooklyn, pyrestore4.py"><figcaption>pyrestore4.py</figcaption></figure>
+  </div>
+  <p class="credit">B1 to B3: "Chemical plants on shore are considered prime source of
+  pollution", Marc St. Gil, NARA 546220
+  (<a href="https://commons.wikimedia.org/wiki/File:CHEMICAL_PLANTS_ON_SHORE_ARE_CONSIDERED_PRIME_SOURCE_OF_POLLUTION_-_NARA_-_546220.jpg">Commons</a>).
+  B4 to B6: "Children on a street in East Brooklyn", Jim Pickerell, NARA 546873
+  (<a href="https://commons.wikimedia.org/wiki/File:CHILDREN_ON_A_STREET_IN_EAST_BROOKLYN_-_NARA_-_546873.jpg">Commons</a>).
+  EPA DOCUMERICA, US National Archives, public domain.</p>
+</section>
+
+<section aria-labelledby="c">
+  <h2 id="c"><span class="letter">C</span> In GIMP</h2>
+  <p class="narrow">It sits in <strong>Colors &gt; Auto</strong>, below White
+  Balance and Color Enhance (seen in GIMP 3.2.8).</p>
+  <div class="row two">
+    <figure class="mount wide"><span class="tag tl">C1</span><img src="img/colors-menu.png" width="1280" height="860" loading="lazy" alt="GIMP's Colors, Auto menu with Restore Faded Colors last, over a pink faded slide"><figcaption>Colors &gt; Auto &gt; Restore Faded Colors...</figcaption></figure>
+    <figure class="mount wide"><span class="tag tl">C2</span><img src="img/restore-faded-dialog.png" width="1280" height="860" loading="lazy" alt="The Restore Faded Colors dialog with its defaults, the same slide now in natural colours"><figcaption>the dialog, defaults</figcaption></figure>
+  </div>
+
+  <table class="settings">
+    <caption>The settings</caption>
+    <thead><tr><th>Setting</th><th>Default</th><th>What</th></tr></thead>
+    <tbody>
+    <tr><td>Light-Dark</td><td>1.5</td><td>the shape of the ideal spread of colours: larger is darker (Daniell's Light-Dark; his default is 1)</td></tr>
+    <tr><td>Neutralize</td><td>on</td><td>stage 2, the grey balance</td></tr>
+    <tr><td>Warmth</td><td>0</td><td>moves the neutral point towards yellow (1) or blue (-1), by up to half the way from the D65 to the D50 white; 0 is Daniell's own, slightly warm white</td></tr>
+    <tr><td>Enhance lightness</td><td>on</td><td>stage 3: the darkest and lightest 2.5% moved half way to L* 10 and 95</td></tr>
+    <tr><td>Saturation</td><td>0.4</td><td>stage 3: the mean saturation (CIE L*u*v*) raised to this if below, at most 1.5 times; 0 is off</td></tr>
+    <tr><td>Amount</td><td>1</td><td>how much of the correction: everything blended towards no change</td></tr>
+    <tr><td>Show</td><td>Result</td><td>Result, or Colour map: the result with a plot of why in its lower left corner</td></tr>
+    </tbody>
+  </table>
+  <p class="narrow small">The estimate is made once from the whole image,
+  so the result is the same whatever tiles or region GIMP renders, and
+  the same on every run. Alpha passes through.</p>
+</section>
+
+<section class="split" aria-labelledby="d">
+  <figure class="mount big">
+    <span class="tag tl">D</span><span class="tag tr">NARA 547036</span>
+    <img src="img/colour-map.jpg" width="1200" height="805" loading="lazy" alt="A storm-damaged house on a faded slide, restored, with the colour map in the lower left: before, the red curve sits far above green and blue; after, the three curves lie together">
+    <figcaption>Show: Colour map</figcaption>
+  </figure>
+  <div class="note">
+    <h2 id="d"><span class="letter">D</span> Why: the colour map</h2>
+    <p>Set Show to Colour map and the filter draws what it saw. BEFORE:
+    the colours of the scan, each channel sorted dark to light, one curve
+    per channel. AFTER: the same colours after the correction. The curves
+    add like light: where the channels agree the curve is white, and a
+    channel apart from the others is the cast.</p>
+    <p>The dashed curve is the ideal spread, <code>(i/n)<sup>Light-Dark</sup></code>.
+    Below it, the power used per channel. This slide lost most of its cyan
+    dye: red sits high above green and blue before, and the three lie
+    together after.</p>
+    <p>It is the same kind of plot as Figure 1 of Daniell's 2016 paper,
+    colours against their index, now live in the filter. It is for
+    looking only; leave Show at Result for the picture itself.</p>
+    <p class="credit">"Aftermath of severe storm in Zion", Paul Sequeira, NARA 547036
+    (<a href="https://commons.wikimedia.org/wiki/File:AFTERMATH_OF_SEVERE_STORM_IN_ZION_-_NARA_-_547036.jpg">Commons</a>),
+    public domain.</p>
+  </div>
+</section>
+
+<section aria-labelledby="e">
+  <h2 id="e"><span class="letter">E</span> The method</h2>
+  <div class="cols">
+    <div>
+      <p>Daniell's newest method (<code>pyrestore4.py</code>, 2019), in three
+      stages, on a small copy of the image (at most about 100 pixels on
+      the long side). Its colours are binned 16 levels per channel, and
+      each bin with pixels gives one colour, so a large area of one colour
+      counts no more than a small one.</p>
+      <ol>
+        <li><strong>Dye loss</strong>: per channel a power and a scale that spread
+        the colours, sorted by luminance, along the ideal ramp <code>(i/n)<sup>&gamma;</sup></code>.</li>
+        <li><strong>Grey balance</strong>: a second power and scale per channel so
+        the mean L* is 50 and u*, v* are neutral on average and do not drift with
+        lightness.</li>
+        <li><strong>Enhancement</strong>: a two piece linear map of L* around 50, and a
+        scale of u*, v*.</li>
+      </ol>
+      <p>Where this port deviates from <code>pyrestore4.py</code>, it is because a
+      test measured a better result; every deviation and its numbers are in the
+      <a href="https://github.com/sandbranch/gegl-photo-restore#deviations-from-pyrestore4py-with-their-numbers">README</a>.</p>
+    </div>
+    <div>
+      <table class="measured">
+        <caption>10 CC0 photos, each faded 4 ways with Daniell's model.
+        Mean Delta E 1976 to the original photo; lower is better.</caption>
+        <thead><tr><th>Method</th><th>Mean</th><th>Worst photo</th></tr></thead>
+        <tbody>
+        <tr><td>the faded photos</td><td>23.17</td><td></td></tr>
+        <tr class="us"><td>restore:faded</td><td>15.22</td><td>24.44</td></tr>
+        <tr><td>pyrestore4.py</td><td>20.02</td><td>33.35</td></tr>
+        <tr><td>GIMP White Balance*</td><td>19.04</td><td>30.38</td></tr>
+        <tr><td>per channel stretch</td><td>19.30</td><td>31.17</td></tr>
+        <tr><td>gray world</td><td>16.22</td><td>23.19</td></tr>
+        </tbody>
+      </table>
+      <p class="small">* GIMP 3.2.6's algorithm re-implemented in the tests, not GIMP itself.
+      On 15 real faded slides the cast left on near neutral pixels went from 6.24 in the scans
+      to 2.82 (<code>pyrestore4.py</code>: 3.64).</p>
+    </div>
+  </div>
+
+  <div class="readme">
+    <p class="file">limits.txt</p>
+    <p class="txt">Daniell's method assumes a photograph whose colours spread evenly. On photos that do not (a red market stall, a dark stylised portrait) it changes the unfaded photo too. Gray world does a little better on the worst photo of the test set.</p>
+    <p class="txt">At Light-Dark 1.5, dark scenes can come out darker. 1.25 is the setting to try on scenes that come out dark.</p>
+    <p class="txt">Images in wide gamut RGB spaces restore less neutrally: the estimate works on their encoded values.</p>
+  </div>
+</section>
+
+<section class="split rev" aria-labelledby="f">
+  <div class="note">
+    <h2 id="f"><span class="letter">F</span> Fifteen slides</h2>
+    <p>The defaults were chosen on modern photos, so they were checked
+    again on 15 real faded slides, closer to family slides. Each row: the
+    scan, then Light-Dark 1, 1.25 and 1.5 at Saturation 0.4, then the same
+    at 0.6. Light-Dark 1.5 and Saturation 0.4 left the lowest mean cast and
+    were kept.</p>
+    <p class="credit">EPA DOCUMERICA, US National Archives, public domain, top to bottom:
+    Main street of Leakey (NARA 546097), Chemical plants on shore (546220) and
+    Crabbing in polluted waters (546222), all Marc St. Gil; City street car (546244), Marc St. Gil;
+    Children on a street in East Brooklyn (546873), Jim Pickerell;
+    Havasupai Indian children (544312), Terry Eiler;
+    a woman with a jar of drinking water (EPA's Flickr 15194692141, photographer not named);
+    a woman at Chicago's 12th Street Beach (556300), John H. White;
+    a greased pig contest in Tennessee (556536), Jack Corn;
+    Boy scout leader recruiting in Bedford-Stuyvesant (555899), Danny Lyon;
+    Aftermath of severe storm in Zion (547036 and 547039), Paul Sequeira;
+    Alley off 3rd Avenue, El Paso (545361), Danny Lyon;
+    Albuquerque train station (555987), Charles O'Rear;
+    a young boy tries to save an injured seagull (545214), Gene Daniels.
+    Each is on Wikimedia Commons; the links are in the repository's
+    <a href="https://github.com/sandbranch/gegl-photo-restore/blob/main/tests/images/manifest.json">tests/images/manifest.json</a>.</p>
+  </div>
+  <figure class="mount sheet">
+    <span class="tag tl">F</span>
+    <a href="img/slide-study.jpg"><img src="img/slide-study.jpg" width="900" height="1833" loading="lazy" alt="Contact sheet of 15 faded slides, each in seven versions: the scan and six settings"></a>
+    <figcaption>open full size</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="g">
+  <h2 id="g"><span class="letter">G</span> Get it</h2>
+  <div class="cols get">
+    <div>
+      <p><strong>Version 0.1.0, the first version.</strong> A release with a
+      ready Linux build is being prepared; until it is out, build from source.</p>
+      <p>You need the native GIMP 3.2 (it was checked in GIMP 3.2.8, not the
+      Flatpak or Snap), GEGL 0.4.62 or newer, babl 0.1.100 or newer, meson
+      and ninja. On Debian and Ubuntu:</p>
+<pre class="cmd">sudo apt install gimp libgimp-3.0-dev meson ninja-build
+git clone https://github.com/sandbranch/gegl-photo-restore.git
+cd gegl-photo-restore
+meson setup build -Dmoduledir=$HOME/.local/share/gegl-0.4/plug-ins
+ninja -C build install</pre>
+      <p>Then restart GIMP: it loads GEGL operations at start, and the
+      filter appears in Colors &gt; Auto.</p>
+    </div>
+    <div>
+      <p>The tests (numerical checks, the filter in headless GIMP, Daniell's
+      <code>pyrestore4.py</code> on the same images, the photos and slides, the
+      dialog on screen) run GIMP with a throwaway home and check your own
+      GIMP folders before and after; they use
+      <a href="https://github.com/sandbranch/gimp-devtools">gimp-devtools</a>
+      next to the folder when it is there:</p>
+<pre class="cmd">tests/check.sh
+tests/gimp-check.sh
+tests/reference.sh</pre>
+      <p>Found a slide it gets wrong? Please
+      <a href="https://github.com/sandbranch/gegl-photo-restore/issues">open an issue</a>.
+      What is still planned is in
+      <a href="https://github.com/sandbranch/gegl-photo-restore/blob/main/PLAN.md">PLAN.md</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lineage" aria-labelledby="h">
+  <h2 id="h"><span class="letter">H</span> Where it comes from</h2>
+  <div class="cols">
+    <div>
+      <p>The method is <strong>Geoff Daniell</strong>'s. He taught
+      computational physics at the University of Southampton, with signal
+      and image processing among his research interests
+      (<a href="https://web.archive.org/web/1999/http://www.phys.soton.ac.uk/staff/gjd.htm">staff page, archived</a>).
+      In retirement he scanned his old colour slides, found many had
+      faded, and after a wet afternoon with an "AUTO" button was sure he
+      could do better.</p>
+      <p>He published his GIMP 2 plug-ins and papers on his own site,
+      <a href="https://web.archive.org/web/2019/http://www.lionhouse.plus.com/photorestore">lionhouse.plus.com</a>
+      (now offline, archived): the first Restore plug-in with its 2008 paper, Restore2 and Restore3 (2016),
+      and the stand-alone <code>pyrestore4.py</code> (2019). Marc St. Onge
+      published them, with his permission, as
+      <a href="https://github.com/stongey/PhotoRestore">stongey/PhotoRestore</a>,
+      with the white papers "Restoration of Faded Slides" (2008) and
+      "Restoration of Faded Slides II" (2016).</p>
+    </div>
+    <div>
+      <p>This is <strong>not</strong> Daniell's code running in GIMP 3: it is a
+      new implementation in C as a GEGL operation by sandbranch, of his
+      newest method, tested against his program. His original plug-ins
+      were for GIMP 2 and Python 2, and none had been ported to GIMP 3.</p>
+      <p><strong>Licence:</strong> GPL-3.0-or-later
+      (<a href="https://github.com/sandbranch/gegl-photo-restore/blob/main/COPYING">COPYING</a>),
+      as PhotoRestore. The test photos are CC0 and public domain; the slides
+      on this page are EPA DOCUMERICA, US National Archives, public domain.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="casing">
+  <p class="path">Index of /sandbranch/gegl-photo-restore</p>
+<pre class="index"><span class="ih">Name                 Last modified       Size  Description</span>
+<a href="https://github.com/sandbranch/gegl-photo-restore">gegl-photo-restore/</a>  22-Nov-2026 22:12      -  the repository
+<a href="https://github.com/sandbranch/gegl-photo-restore#readme">README.md</a>            22-Nov-2026 22:12    16k  use, method, numbers
+<a href="https://github.com/sandbranch/gegl-photo-restore/blob/main/PLAN.md">PLAN.md</a>              18-Nov-2026 23:42    20k  design, open questions
+<a href="https://github.com/sandbranch/gegl-photo-restore/blob/main/docs/research.md">docs/research.md</a>     18-Nov-2026 19:28    24k  PhotoRestore, dye fading, sources
+<a href="https://github.com/sandbranch/gegl-photo-restore/blob/main/operations/faded.c">operations/faded.c</a>   18-Nov-2026 23:22    48k  the operation
+<a href="https://github.com/sandbranch/gegl-photo-restore/blob/main/COPYING">COPYING</a>              28-Sep-2026 19:19    36k  GPL-3.0-or-later
+<a href="https://github.com/sandbranch/gegl-photo-restore/issues">issues/</a>                                     -  bugs, slides it gets wrong
+<a href="https://github.com/stongey/PhotoRestore">../PhotoRestore/</a>                            -  Geoff Daniell's originals</pre>
+  <p class="foot">A <a href="https://github.com/sandbranch">sandbranch</a> GIMP 3 project.</p>
+</footer>
+
+<script>
+document.querySelectorAll('.compare').forEach(function (c) {
+  var r = c.querySelector('input');
+  r.addEventListener('input', function () { c.style.setProperty('--pos', r.value + '%'); });
+});
+</script>
+</body>
+</html>
