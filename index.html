@@ -217,9 +217,18 @@
   <h2 id="g"><span class="letter">G</span> Get it</h2>
   <div class="cols get">
     <div>
-      <p><strong>Version 0.1.0, the first version.</strong> A release with a
-      ready Linux build is being prepared; until it is out, build from source.</p>
-      <p>You need the native GIMP 3.2 (it was checked in GIMP 3.2.8, not the
+      <p><strong>Version 0.1.0, the first version.</strong> Download
+      <a href="https://github.com/sandbranch/gegl-photo-restore/releases/download/v0.1.0/gegl-photo-restore-0.1.0-linux-x86_64.tar.gz"><code>gegl-photo-restore-0.1.0-linux-x86_64.tar.gz</code></a>
+      (<a href="https://github.com/sandbranch/gegl-photo-restore/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>,
+      <a href="https://github.com/sandbranch/gegl-photo-restore/releases/tag/v0.1.0">release notes</a>),
+      extract it into your home folder and restart GIMP:</p>
+<pre class="cmd">tar -xzf gegl-photo-restore-0.1.0-linux-x86_64.tar.gz -C ~</pre>
+      <p>That puts the filter in
+      <code>~/.local/share/gegl-0.4/plug-ins/gegl-photo-restore/</code>;
+      <code>INSTALL.txt</code> there says how to uninstall. It was built on
+      Ubuntu 26.04.1 LTS (x86_64) against GIMP 3.2.8 and GEGL 0.4.72, for the
+      native GIMP (not the Flatpak or Snap), and checked only there.</p>
+      <p><strong>From source</strong>, on other systems: you need the native GIMP 3.2 (it was checked in GIMP 3.2.8, not the
       Flatpak or Snap), GEGL 0.4.62 or newer, babl 0.1.100 or newer, meson
       and ninja. On Debian and Ubuntu:</p>
 <pre class="cmd">sudo apt install gimp libgimp-3.0-dev meson ninja-build
